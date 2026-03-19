@@ -1,7 +1,7 @@
-# DFS e BFS (Busca em Profundidade e Largura)
+# DFS and BFS (Depth-First and Breadth-First Search)
 
 ## DFS - Depth-First Search
-Vai o mais fundo possivel antes de voltar. Usa **recursao** ou **pilha**.
+Goes as deep as possible before backtracking. Uses **recursion** or a **stack**.
 
 ```
     1
@@ -13,38 +13,38 @@ Vai o mais fundo possivel antes de voltar. Usa **recursao** ou **pilha**.
 DFS: 1 -> 2 -> 4 -> 5 -> 3
 ```
 
-### Template DFS para arvores
+### DFS template for trees
 
 ```swift
 func dfs(_ root: TreeNode?) {
     guard let root = root else { return }
-    // pre-order: processa ANTES de visitar filhos
+    // pre-order: process BEFORE visiting children
     dfs(root.left)
-    // in-order: processa ENTRE filhos
+    // in-order: process BETWEEN children
     dfs(root.right)
-    // post-order: processa DEPOIS de visitar filhos
+    // post-order: process AFTER visiting children
 }
 ```
 
-### Template DFS para grafos/grids
+### DFS template for graphs/grids
 
 ```swift
 func dfs(_ grid: inout [[Int]], _ row: Int, _ col: Int) {
     let rows = grid.count, cols = grid[0].count
     guard row >= 0, row < rows, col >= 0, col < cols else { return }
-    guard grid[row][col] == 1 else { return }  // ja visitado ou invalido
+    guard grid[row][col] == 1 else { return }  // already visited or invalid
 
-    grid[row][col] = 0  // marca como visitado
+    grid[row][col] = 0  // mark as visited
 
-    dfs(&grid, row - 1, col)  // cima
-    dfs(&grid, row + 1, col)  // baixo
-    dfs(&grid, row, col - 1)  // esquerda
-    dfs(&grid, row, col + 1)  // direita
+    dfs(&grid, row - 1, col)  // up
+    dfs(&grid, row + 1, col)  // down
+    dfs(&grid, row, col - 1)  // left
+    dfs(&grid, row, col + 1)  // right
 }
 ```
 
 ## BFS - Breadth-First Search
-Explora nivel por nivel. Usa **fila**.
+Explores level by level. Uses a **queue**.
 
 ```
     1
@@ -56,7 +56,7 @@ Explora nivel por nivel. Usa **fila**.
 BFS: 1 -> 2 -> 3 -> 4 -> 5
 ```
 
-### Template BFS
+### BFS template
 
 ```swift
 func bfs(_ root: TreeNode?) -> [[Int]] {
@@ -78,23 +78,23 @@ func bfs(_ root: TreeNode?) -> [[Int]] {
 }
 ```
 
-## Quando usar qual?
+## When to use which?
 
-| Cenario | DFS | BFS |
-|---------|-----|-----|
-| Caminho mais curto (sem peso) | | X |
-| Explorar todos os caminhos | X | |
-| Nível por nível | | X |
-| Detectar ciclo | X | |
+| Scenario | DFS | BFS |
+|----------|-----|-----|
+| Shortest path (unweighted) | | X |
+| Explore all paths | X | |
+| Level by level | | X |
+| Cycle detection | X | |
 | Topological sort | X | |
-| Componentes conectados | X | X |
+| Connected components | X | X |
 
-## Complexidade
-- Tempo: O(V + E) para grafos, O(n) para arvores
-- Espaco: O(V) para grafos, O(h) para DFS em arvores, O(w) para BFS
+## Complexity
+- Time: O(V + E) for graphs, O(n) for trees
+- Space: O(V) for graphs, O(h) for DFS on trees, O(w) for BFS
 
-## Problemas classicos
-- Number of Islands (Medium) - DFS/BFS em grid
+## Classic problems
+- Number of Islands (Medium) - DFS/BFS on grid
 - Max Depth of Binary Tree (Easy) - DFS
 - Level Order Traversal (Medium) - BFS
 - Course Schedule (Medium) - DFS topological sort

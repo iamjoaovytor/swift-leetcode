@@ -1,26 +1,26 @@
 // MARK: - Two Sum
 // Link: https://leetcode.com/problems/two-sum/
-// Dificuldade: Easy
+// Difficulty: Easy
 //
-// Dado um array de inteiros e um target, retorne os indices dos dois
-// numeros que somam ao target. Cada input tem exatamente uma solucao.
+// Given an integer array and a target, return the indices of the two
+// numbers that add up to the target. Each input has exactly one solution.
 
-// MARK: - Abordagem
-// Forca bruta seria O(n^2) com dois loops. Mas podemos usar um Dictionary
-// (hash map) para guardar os numeros ja vistos e seus indices.
-// Para cada numero, verificamos se o complemento (target - num) ja existe no map.
+// MARK: - Approach
+// Brute force would be O(n^2) with two loops. But we can use a Dictionary
+// (hash map) to store numbers already seen and their indices.
+// For each number, we check if the complement (target - num) already exists in the map.
 //
-// Exemplo: nums = [2, 7, 11, 15], target = 9
-// - i=0: num=2, complemento=7, map vazio -> guarda {2: 0}
-// - i=1: num=7, complemento=2, map tem 2! -> retorna [0, 1]
+// Example: nums = [2, 7, 11, 15], target = 9
+// - i=0: num=2, complement=7, map empty -> store {2: 0}
+// - i=1: num=7, complement=2, map has 2! -> return [0, 1]
 
-// MARK: - Complexidade
-// Tempo: O(n) - um passo pelo array
-// Espaco: O(n) - armazena ate n elementos no dictionary
+// MARK: - Complexity
+// Time: O(n) - single pass through the array
+// Space: O(n) - stores up to n elements in the dictionary
 
-// MARK: - Solucao
+// MARK: - Solution
 func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
-    var map: [Int: Int] = [:] // valor -> indice
+    var map: [Int: Int] = [:] // value -> index
 
     for (i, num) in nums.enumerated() {
         let complement = target - num
@@ -30,12 +30,12 @@ func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
         map[num] = i
     }
 
-    return [] // nunca alcancado segundo o enunciado
+    return [] // never reached per the problem statement
 }
 
-// MARK: - Testes
+// MARK: - Tests
 assert(twoSum([2, 7, 11, 15], 9) == [0, 1])
 assert(twoSum([3, 2, 4], 6) == [1, 2])
 assert(twoSum([3, 3], 6) == [0, 1])
 
-print("Two Sum: todos os testes passaram!")
+print("Two Sum: all tests passed!")

@@ -1,12 +1,12 @@
-# Two Pointers (Dois Ponteiros)
+# Two Pointers
 
-## Ideia
-Usar dois ponteiros que se movem pelo array para resolver o problema sem loops aninhados.
+## Concept
+Use two pointers that move through the array to solve the problem without nested loops.
 
-## Variantes
+## Variants
 
-### 1. Ponteiros opostos (inicio e fim)
-Comecam nas extremidades e se movem em direcao ao centro.
+### 1. Opposite pointers (start and end)
+Start at the extremes and move toward the center.
 
 ```
 [1, 2, 3, 4, 5]
@@ -14,10 +14,10 @@ Comecam nas extremidades e se movem em direcao ao centro.
  left         right
 ```
 
-**Quando usar:** array ordenado, palindromos, two sum em array ordenado, container with most water.
+**When to use:** sorted array, palindromes, two sum on sorted array, container with most water.
 
-### 2. Ponteiros mesma direcao (slow/fast)
-Ambos comecam no inicio, um avanca mais rapido.
+### 2. Same-direction pointers (slow/fast)
+Both start at the beginning, one advances faster.
 
 ```
 [1, 1, 2, 2, 3]
@@ -25,19 +25,19 @@ Ambos comecam no inicio, um avanca mais rapido.
  s  f
 ```
 
-**Quando usar:** remover duplicados, linked list cycle, merge sorted arrays.
+**When to use:** remove duplicates, linked list cycle, merge sorted arrays.
 
 ## Template
 
 ```swift
-// Ponteiros opostos
+// Opposite pointers
 func twoPointerOpposite(_ nums: [Int]) {
     var left = 0
     var right = nums.count - 1
 
     while left < right {
-        // logica aqui
-        if /* condicao */ {
+        // logic here
+        if /* condition */ {
             left += 1
         } else {
             right -= 1
@@ -45,23 +45,23 @@ func twoPointerOpposite(_ nums: [Int]) {
     }
 }
 
-// Ponteiros mesma direcao
+// Same-direction pointers
 func twoPointerSameDirection(_ nums: [Int]) {
     var slow = 0
     for fast in 0..<nums.count {
-        if /* condicao */ {
-            // swap ou atribuicao
+        if /* condition */ {
+            // swap or assign
             slow += 1
         }
     }
 }
 ```
 
-## Complexidade tipica
-- Tempo: O(n)
-- Espaco: O(1)
+## Typical complexity
+- Time: O(n)
+- Space: O(1)
 
-## Problemas classicos
+## Classic problems
 - Valid Palindrome (Easy)
 - Two Sum II - Input Array Is Sorted (Medium)
 - 3Sum (Medium)

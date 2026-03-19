@@ -1,28 +1,28 @@
 // MARK: - Climbing Stairs
 // Link: https://leetcode.com/problems/climbing-stairs/
-// Dificuldade: Easy
+// Difficulty: Easy
 //
-// Voce esta subindo uma escada com n degraus. A cada passo, pode subir 1 ou 2 degraus.
-// De quantas formas distintas voce pode chegar ao topo?
+// You are climbing a staircase with n steps. At each step, you can climb 1 or 2 steps.
+// How many distinct ways can you reach the top?
 
-// MARK: - Abordagem
-// E literalmente Fibonacci! Para chegar ao degrau n, voce pode:
-// - Vir do degrau n-1 (1 passo)
-// - Vir do degrau n-2 (2 passos)
-// Entao: dp[n] = dp[n-1] + dp[n-2]
+// MARK: - Approach
+// It's literally Fibonacci! To reach step n, you can:
+// - Come from step n-1 (1 step)
+// - Come from step n-2 (2 steps)
+// So: dp[n] = dp[n-1] + dp[n-2]
 //
-// Exemplo: n = 5
-// dp[1] = 1 (so uma forma: 1)
-// dp[2] = 2 (1+1 ou 2)
+// Example: n = 5
+// dp[1] = 1 (only one way: 1)
+// dp[2] = 2 (1+1 or 2)
 // dp[3] = 3 (1+1+1, 1+2, 2+1)
 // dp[4] = 5
 // dp[5] = 8
 
-// MARK: - Complexidade
-// Tempo: O(n)
-// Espaco: O(1) na versao otimizada
+// MARK: - Complexity
+// Time: O(n)
+// Space: O(1) in the optimized version
 
-// MARK: - Solucao com DP array (mais didatica)
+// MARK: - Solution with DP array (more didactic)
 func climbStairsDP(_ n: Int) -> Int {
     if n <= 2 { return n }
     var dp = Array(repeating: 0, count: n + 1)
@@ -34,7 +34,7 @@ func climbStairsDP(_ n: Int) -> Int {
     return dp[n]
 }
 
-// MARK: - Solucao otimizada O(1) espaco
+// MARK: - Optimized O(1) space solution
 func climbStairs(_ n: Int) -> Int {
     if n <= 2 { return n }
     var prev2 = 1 // dp[i-2]
@@ -47,7 +47,7 @@ func climbStairs(_ n: Int) -> Int {
     return prev1
 }
 
-// MARK: - Testes
+// MARK: - Tests
 assert(climbStairs(1) == 1)
 assert(climbStairs(2) == 2)
 assert(climbStairs(3) == 3)
@@ -55,4 +55,4 @@ assert(climbStairs(4) == 5)
 assert(climbStairs(5) == 8)
 assert(climbStairs(10) == 89)
 
-print("Climbing Stairs: todos os testes passaram!")
+print("Climbing Stairs: all tests passed!")

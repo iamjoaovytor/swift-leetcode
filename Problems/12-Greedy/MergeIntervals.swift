@@ -1,26 +1,26 @@
 // MARK: - Merge Intervals
 // Link: https://leetcode.com/problems/merge-intervals/
-// Dificuldade: Medium
+// Difficulty: Medium
 //
-// Dado um array de intervalos [start, end], faca merge dos intervalos que se sobrepoe.
+// Given an array of intervals [start, end], merge overlapping intervals.
 
-// MARK: - Abordagem: Greedy com Sort
-// 1. Ordena por inicio
-// 2. Para cada intervalo, se sobrepoe com o ultimo do resultado, faz merge
-// 3. Se nao sobrepoe, adiciona como novo intervalo
+// MARK: - Approach: Greedy with Sort
+// 1. Sort by start
+// 2. For each interval, if it overlaps with the last in the result, merge
+// 3. If no overlap, add as a new interval
 //
-// Exemplo: [[1,3],[2,6],[8,10],[15,18]]
-// Ordenado: [[1,3],[2,6],[8,10],[15,18]]
+// Example: [[1,3],[2,6],[8,10],[15,18]]
+// Sorted: [[1,3],[2,6],[8,10],[15,18]]
 // - [1,3]: result = [[1,3]]
-// - [2,6]: 2 <= 3 (sobrepoe!) -> merge [1,6]. result = [[1,6]]
-// - [8,10]: 8 > 6 (nao sobrepoe) -> result = [[1,6],[8,10]]
+// - [2,6]: 2 <= 3 (overlaps!) -> merge [1,6]. result = [[1,6]]
+// - [8,10]: 8 > 6 (no overlap) -> result = [[1,6],[8,10]]
 // - [15,18]: 15 > 10 -> result = [[1,6],[8,10],[15,18]]
 
-// MARK: - Complexidade
-// Tempo: O(n log n) por causa do sort
-// Espaco: O(n) para o resultado
+// MARK: - Complexity
+// Time: O(n log n) due to sorting
+// Space: O(n) for the result
 
-// MARK: - Solucao
+// MARK: - Solution
 func merge(_ intervals: [[Int]]) -> [[Int]] {
     guard !intervals.isEmpty else { return [] }
 
@@ -28,12 +28,12 @@ func merge(_ intervals: [[Int]]) -> [[Int]] {
     var result: [[Int]] = [sorted[0]]
 
     for interval in sorted.dropFirst() {
-        // Sobrepoe com o ultimo intervalo no resultado?
+        // Overlaps with the last interval in the result?
         if interval[0] <= result[result.count - 1][1] {
-            // Merge: expande o fim do ultimo intervalo
+            // Merge: expand the end of the last interval
             result[result.count - 1][1] = max(result[result.count - 1][1], interval[1])
         } else {
-            // Nao sobrepoe: adiciona novo intervalo
+            // No overlap: add new interval
             result.append(interval)
         }
     }
@@ -41,11 +41,11 @@ func merge(_ intervals: [[Int]]) -> [[Int]] {
     return result
 }
 
-// MARK: - Testes
+// MARK: - Tests
 assert(merge([[1,3],[2,6],[8,10],[15,18]]) == [[1,6],[8,10],[15,18]])
 assert(merge([[1,4],[4,5]]) == [[1,5]])
 assert(merge([[1,4],[0,4]]) == [[0,4]])
-assert(merge([[1,4],[2,3]]) == [[1,4]]) // [2,3] totalmente contido em [1,4]
+assert(merge([[1,4],[2,3]]) == [[1,4]]) // [2,3] fully contained in [1,4]
 assert(merge([[1,4]]) == [[1,4]])
 
-print("Merge Intervals: todos os testes passaram!")
+print("Merge Intervals: all tests passed!")

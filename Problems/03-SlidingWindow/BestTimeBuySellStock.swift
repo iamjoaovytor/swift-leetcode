@@ -1,29 +1,29 @@
 // MARK: - Best Time to Buy and Sell Stock
 // Link: https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
-// Dificuldade: Easy
+// Difficulty: Easy
 //
-// Dado um array onde prices[i] e o preco da acao no dia i,
-// encontre o lucro maximo comprando e vendendo em dias diferentes.
-// Voce so pode comprar ANTES de vender (nao pode vender no passado).
+// Given an array where prices[i] is the stock price on day i,
+// find the maximum profit by buying and selling on different days.
+// You can only buy BEFORE selling (can't sell in the past).
 
-// MARK: - Abordagem
-// Rastreia o menor preco visto ate agora (melhor dia para comprar).
-// Para cada dia, calcula o lucro se vendesse naquele dia.
-// Atualiza o lucro maximo.
+// MARK: - Approach
+// Track the lowest price seen so far (best day to buy).
+// For each day, calculate the profit if selling on that day.
+// Update the maximum profit.
 //
-// Exemplo: [7, 1, 5, 3, 6, 4]
-// - dia 0: preco=7, min=7, lucro=0
-// - dia 1: preco=1, min=1, lucro=0
-// - dia 2: preco=5, min=1, lucro=4 (comprou por 1, vende por 5)
-// - dia 3: preco=3, min=1, lucro=4
-// - dia 4: preco=6, min=1, lucro=5 (comprou por 1, vende por 6) <- maximo!
-// - dia 5: preco=4, min=1, lucro=5
+// Example: [7, 1, 5, 3, 6, 4]
+// - day 0: price=7, min=7, profit=0
+// - day 1: price=1, min=1, profit=0
+// - day 2: price=5, min=1, profit=4 (bought at 1, sell at 5)
+// - day 3: price=3, min=1, profit=4
+// - day 4: price=6, min=1, profit=5 (bought at 1, sell at 6) <- max!
+// - day 5: price=4, min=1, profit=5
 
-// MARK: - Complexidade
-// Tempo: O(n) - uma passada pelo array
-// Espaco: O(1) - so duas variaveis
+// MARK: - Complexity
+// Time: O(n) - single pass through the array
+// Space: O(1) - just two variables
 
-// MARK: - Solucao
+// MARK: - Solution
 func maxProfit(_ prices: [Int]) -> Int {
     var minPrice = Int.max
     var maxProfit = 0
@@ -36,10 +36,10 @@ func maxProfit(_ prices: [Int]) -> Int {
     return maxProfit
 }
 
-// MARK: - Testes
-assert(maxProfit([7, 1, 5, 3, 6, 4]) == 5)  // compra dia 1 (1), vende dia 4 (6)
-assert(maxProfit([7, 6, 4, 3, 1]) == 0)       // precos so caem, nao compra
+// MARK: - Tests
+assert(maxProfit([7, 1, 5, 3, 6, 4]) == 5)  // buy day 1 (1), sell day 4 (6)
+assert(maxProfit([7, 6, 4, 3, 1]) == 0)       // prices only drop, don't buy
 assert(maxProfit([1, 2]) == 1)
 assert(maxProfit([2, 1, 4]) == 3)
 
-print("Best Time to Buy and Sell Stock: todos os testes passaram!")
+print("Best Time to Buy and Sell Stock: all tests passed!")

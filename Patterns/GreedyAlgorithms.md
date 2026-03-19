@@ -1,22 +1,22 @@
-# Greedy Algorithms (Algoritmos Gulosos)
+# Greedy Algorithms
 
-## Ideia
-A cada passo, faz a escolha localmente otima, esperando que leve ao otimo global.
-Diferente de DP, nao volta atras e nao explora todas as opcoes.
+## Concept
+At each step, make the locally optimal choice, hoping it leads to the global optimum.
+Unlike DP, it doesn't backtrack and doesn't explore all options.
 
-## Quando funciona?
-- Quando a **escolha gulosa** e segura (nunca piora o resultado)
-- Quando o problema tem **subestrutura otima** (subproblema otimo leva a solucao otima)
-- Geralmente precisa de uma **prova** de que a estrategia gulosa funciona
+## When does it work?
+- When the **greedy choice** is safe (never worsens the result)
+- When the problem has **optimal substructure** (optimal subproblem leads to optimal solution)
+- Usually requires a **proof** that the greedy strategy works
 
-## Template generico
+## Generic template
 
 ```swift
 func greedy(_ items: [Item]) -> Result {
-    // 1. Ordena ou organiza os dados de alguma forma
+    // 1. Sort or organize the data
     let sorted = items.sorted(by: someOrder)
 
-    // 2. Itera e faz a melhor escolha local
+    // 2. Iterate and make the best local choice
     var result = initialValue
     for item in sorted {
         if canTake(item) {
@@ -27,10 +27,10 @@ func greedy(_ items: [Item]) -> Result {
 }
 ```
 
-## Exemplos classicos
+## Classic examples
 
 ### Merge Intervals
-Ordena por inicio, merge se ha sobreposicao.
+Sort by start, merge if overlapping.
 ```swift
 func merge(_ intervals: [[Int]]) -> [[Int]] {
     let sorted = intervals.sorted { $0[0] < $1[0] }
@@ -48,7 +48,7 @@ func merge(_ intervals: [[Int]]) -> [[Int]] {
 ```
 
 ### Jump Game
-Mantém o alcance maximo a cada passo.
+Track the maximum reach at each step.
 ```swift
 func canJump(_ nums: [Int]) -> Bool {
     var maxReach = 0
@@ -62,22 +62,22 @@ func canJump(_ nums: [Int]) -> Bool {
 
 ## Greedy vs DP
 
-| Aspecto | Greedy | DP |
-|---------|--------|----|
-| Escolha | Local, sem voltar | Explora todas |
-| Subproblemas | Nao repete | Repete e cacheia |
-| Prova | Precisa provar que funciona | Sempre funciona se modelado |
-| Eficiencia | Geralmente O(n log n) | Geralmente O(n^2) ou mais |
+| Aspect | Greedy | DP |
+|--------|--------|----|
+| Choice | Local, no backtracking | Explores all |
+| Subproblems | Doesn't repeat | Repeats and caches |
+| Proof | Must prove it works | Always works if modeled |
+| Efficiency | Usually O(n log n) | Usually O(n^2) or more |
 
-## Dica
-Se voce nao consegue provar que greedy funciona, use DP.
-Greedy errado da resposta errada silenciosamente.
+## Tip
+If you can't prove greedy works, use DP.
+Wrong greedy gives wrong answers silently.
 
-## Complexidade tipica
-- Tempo: O(n log n) por causa do sort, ou O(n) se ja ordenado
-- Espaco: O(1) a O(n)
+## Typical complexity
+- Time: O(n log n) due to sorting, or O(n) if already sorted
+- Space: O(1) to O(n)
 
-## Problemas classicos
+## Classic problems
 - Jump Game (Medium)
 - Jump Game II (Medium)
 - Merge Intervals (Medium)

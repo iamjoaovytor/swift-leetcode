@@ -1,33 +1,33 @@
 // MARK: - Valid Palindrome
 // Link: https://leetcode.com/problems/valid-palindrome/
-// Dificuldade: Easy
+// Difficulty: Easy
 //
-// Dada uma string, determine se e um palindromo considerando apenas
-// caracteres alfanumericos e ignorando maiusculas/minusculas.
+// Given a string, determine if it is a palindrome considering only
+// alphanumeric characters and ignoring case.
 
-// MARK: - Abordagem
-// Dois ponteiros nas extremidades, movendo em direcao ao centro.
-// Pula caracteres nao-alfanumericos. Compara lowercase.
+// MARK: - Approach
+// Two pointers at the extremes, moving toward the center.
+// Skip non-alphanumeric characters. Compare lowercase.
 //
-// Exemplo: "A man, a plan, a canal: Panama"
-// Limpo: "amanaplanacanalpanama" -> palindromo!
+// Example: "A man, a plan, a canal: Panama"
+// Cleaned: "amanaplanacanalpanama" -> palindrome!
 
-// MARK: - Complexidade
-// Tempo: O(n)
-// Espaco: O(1) - sem alocacao extra (trabalhamos com indices)
+// MARK: - Complexity
+// Time: O(n)
+// Space: O(1) - no extra allocation (we work with indices)
 
-// MARK: - Solucao
+// MARK: - Solution
 func isPalindrome(_ s: String) -> Bool {
     let chars = Array(s.lowercased())
     var left = 0
     var right = chars.count - 1
 
     while left < right {
-        // Pula nao-alfanumericos pela esquerda
+        // Skip non-alphanumeric from the left
         while left < right && !chars[left].isLetter && !chars[left].isNumber {
             left += 1
         }
-        // Pula nao-alfanumericos pela direita
+        // Skip non-alphanumeric from the right
         while left < right && !chars[right].isLetter && !chars[right].isNumber {
             right -= 1
         }
@@ -41,10 +41,10 @@ func isPalindrome(_ s: String) -> Bool {
     return true
 }
 
-// MARK: - Testes
+// MARK: - Tests
 assert(isPalindrome("A man, a plan, a canal: Panama") == true)
 assert(isPalindrome("race a car") == false)
 assert(isPalindrome(" ") == true)
 assert(isPalindrome("ab") == false)
 
-print("Valid Palindrome: todos os testes passaram!")
+print("Valid Palindrome: all tests passed!")

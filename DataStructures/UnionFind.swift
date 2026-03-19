@@ -1,32 +1,32 @@
 // MARK: - Union-Find (Disjoint Set)
-// Estrutura para agrupar elementos em conjuntos e verificar rapidamente
-// se dois elementos pertencem ao mesmo grupo.
+// A structure for grouping elements into sets and quickly checking
+// whether two elements belong to the same group.
 //
-// Quando usar:
-// - "Quantos grupos/componentes existem?"
-// - Number of Islands (alternativa ao DFS)
-// - Redundant Connection (detectar ciclos)
+// When to use:
+// - "How many groups/components exist?"
+// - Number of Islands (alternative to DFS)
+// - Redundant Connection (cycle detection)
 // - Accounts Merge
 //
-// Duas otimizacoes importantes:
-// 1. Path Compression: ao buscar o pai, aponta direto para a raiz
-// 2. Union by Rank: conecta a arvore menor na maior
+// Two important optimizations:
+// 1. Path Compression: when finding the root, point directly to it
+// 2. Union by Rank: attach the smaller tree under the larger one
 
-// MARK: - Implementacao
+// MARK: - Implementation
 
 struct UnionFind {
     private var parent: [Int]
     private var rank: [Int]
-    private(set) var count: Int // numero de componentes
+    private(set) var count: Int // number of components
 
     init(_ n: Int) {
-        parent = Array(0..<n)  // cada elemento e seu proprio pai
+        parent = Array(0..<n)  // each element is its own parent
         rank = Array(repeating: 0, count: n)
         count = n
     }
 
-    // Encontra a raiz do conjunto - O(alpha(n)) ~ O(1) amortizado
-    // Path compression: todos os nos no caminho apontam direto para a raiz
+    // Find the root of the set - O(alpha(n)) ~ O(1) amortized
+    // Path compression: all nodes on the path point directly to the root
     mutating func find(_ x: Int) -> Int {
         if parent[x] != x {
             parent[x] = find(parent[x]) // path compression
@@ -34,13 +34,13 @@ struct UnionFind {
         return parent[x]
     }
 
-    // Une dois conjuntos - O(alpha(n)) ~ O(1) amortizado
-    // Union by rank: arvore menor fica debaixo da maior
+    // Unite two sets - O(alpha(n)) ~ O(1) amortized
+    // Union by rank: smaller tree goes under the larger one
     mutating func union(_ x: Int, _ y: Int) -> Bool {
         let rootX = find(x)
         let rootY = find(y)
 
-        if rootX == rootY { return false } // ja estao no mesmo conjunto
+        if rootX == rootY { return false } // already in the same set
 
         if rank[rootX] < rank[rootY] {
             parent[rootX] = rootY
@@ -55,23 +55,23 @@ struct UnionFind {
         return true
     }
 
-    // Verifica se dois elementos estao no mesmo conjunto
+    // Check if two elements are in the same set
     mutating func connected(_ x: Int, _ y: Int) -> Bool {
         find(x) == find(y)
     }
 }
 
-// MARK: - Complexidade
-// | Operacao  | Tempo        | Espaco |
-// |-----------|--------------|--------|
-// | find      | O(alpha(n))  | O(1)   |
-// | union     | O(alpha(n))  | O(1)   |
-// | connected | O(alpha(n))  | O(1)   |
-// alpha(n) = funcao inversa de Ackermann, praticamente O(1)
+// MARK: - Complexity
+// | Operation | Time         | Space |
+// |-----------|--------------|-------|
+// | find      | O(alpha(n))  | O(1)  |
+// | union     | O(alpha(n))  | O(1)  |
+// | connected | O(alpha(n))  | O(1)  |
+// alpha(n) = inverse Ackermann function, practically O(1)
 
-// MARK: - Testes
+// MARK: - Tests
 var uf = UnionFind(5)
-// Inicialmente: {0}, {1}, {2}, {3}, {4} - 5 componentes
+// Initially: {0}, {1}, {2}, {3}, {4} - 5 components
 
 assert(uf.count == 5)
 assert(uf.connected(0, 1) == false)
@@ -85,8 +85,8 @@ assert(uf.count == 3)
 
 uf.union(1, 3)  // {0,1,2,3}, {4}
 assert(uf.count == 2)
-assert(uf.connected(0, 3) == true) // 0 e 3 agora estao conectados
+assert(uf.connected(0, 3) == true) // 0 and 3 are now connected
 
-assert(uf.connected(0, 4) == false) // 4 ainda esta isolado
+assert(uf.connected(0, 4) == false) // 4 is still isolated
 
-print("UnionFind: todos os testes passaram!")
+print("UnionFind: all tests passed!")

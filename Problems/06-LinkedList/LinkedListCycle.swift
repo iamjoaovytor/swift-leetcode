@@ -1,24 +1,24 @@
 // MARK: - Linked List Cycle
 // Link: https://leetcode.com/problems/linked-list-cycle/
-// Dificuldade: Easy
+// Difficulty: Easy
 //
-// Dada a head de uma linked list, determine se a lista tem um ciclo.
-// Um ciclo existe se um no pode ser alcancado novamente seguindo next.
+// Given the head of a linked list, determine if the list has a cycle.
+// A cycle exists if a node can be reached again by following next.
 
-// MARK: - Abordagem: Floyd's Cycle Detection (Tartaruga e Lebre)
-// Usa dois ponteiros: slow (anda 1 passo) e fast (anda 2 passos).
-// Se ha ciclo, fast eventualmente alcanca slow dentro do ciclo.
-// Se nao ha ciclo, fast chega ao nil.
+// MARK: - Approach: Floyd's Cycle Detection (Tortoise and Hare)
+// Uses two pointers: slow (moves 1 step) and fast (moves 2 steps).
+// If there's a cycle, fast eventually catches slow inside the cycle.
+// If there's no cycle, fast reaches nil.
 //
-// Por que funciona? Dentro do ciclo, fast se aproxima de slow
-// 1 passo por iteracao (distancia diminui em 1 a cada passo).
+// Why does it work? Inside the cycle, fast approaches slow
+// by 1 step per iteration (distance decreases by 1 each step).
 //
-// Exemplo com ciclo:
+// Example with cycle:
 // 1 -> 2 -> 3 -> 4
 //           ^    |
 //           |____|
 // slow: 1, 2, 3, 4, 3
-// fast: 1, 3, 3! -> encontrou (slow == fast no no 3)
+// fast: 1, 3, 3! -> found (slow == fast at node 3)
 
 // MARK: - Node
 class ListNode {
@@ -27,21 +27,21 @@ class ListNode {
     init(_ val: Int) { self.val = val }
 }
 
-// MARK: - Complexidade
-// Tempo: O(n) - fast percorre no maximo 2 voltas do ciclo
-// Espaco: O(1) - so dois ponteiros!
-// (Alternativa com Set seria O(n) espaco)
+// MARK: - Complexity
+// Time: O(n) - fast traverses at most 2 loops of the cycle
+// Space: O(1) - just two pointers!
+// (Alternative with Set would be O(n) space)
 
-// MARK: - Solucao
+// MARK: - Solution
 func hasCycle(_ head: ListNode?) -> Bool {
     var slow = head
     var fast = head
 
     while fast != nil && fast?.next != nil {
-        slow = slow?.next          // 1 passo
-        fast = fast?.next?.next    // 2 passos
+        slow = slow?.next          // 1 step
+        fast = fast?.next?.next    // 2 steps
 
-        if slow === fast {         // === compara referencia (identidade)
+        if slow === fast {         // === compares reference (identity)
             return true
         }
     }
@@ -49,8 +49,8 @@ func hasCycle(_ head: ListNode?) -> Bool {
     return false
 }
 
-// MARK: - Testes
-// Lista com ciclo: 1 -> 2 -> 3 -> 4 -> 2 (volta para o 2)
+// MARK: - Tests
+// List with cycle: 1 -> 2 -> 3 -> 4 -> 2 (back to 2)
 let n1 = ListNode(1)
 let n2 = ListNode(2)
 let n3 = ListNode(3)
@@ -58,14 +58,14 @@ let n4 = ListNode(4)
 n1.next = n2; n2.next = n3; n3.next = n4; n4.next = n2
 assert(hasCycle(n1) == true)
 
-// Lista sem ciclo: 1 -> 2 -> 3
+// List without cycle: 1 -> 2 -> 3
 let a1 = ListNode(1)
 let a2 = ListNode(2)
 let a3 = ListNode(3)
 a1.next = a2; a2.next = a3
 assert(hasCycle(a1) == false)
 
-// Lista vazia
+// Empty list
 assert(hasCycle(nil) == false)
 
-print("Linked List Cycle: todos os testes passaram!")
+print("Linked List Cycle: all tests passed!")

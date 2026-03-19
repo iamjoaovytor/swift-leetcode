@@ -1,21 +1,21 @@
 // MARK: - Contains Duplicate
 // Link: https://leetcode.com/problems/contains-duplicate/
-// Dificuldade: Easy
+// Difficulty: Easy
 //
-// Dado um array de inteiros, retorne true se algum valor aparece mais de uma vez.
+// Given an integer array, return true if any value appears more than once.
 
-// MARK: - Abordagem
-// Usar um Set para rastrear numeros ja vistos. Set tem lookup O(1).
-// Se ao inserir o numero ja existe no Set, temos duplicado.
+// MARK: - Approach
+// Use a Set to track numbers already seen. Set has O(1) lookup.
+// If when inserting the number already exists in the Set, we have a duplicate.
 //
-// Alternativa: poderiamos ordenar O(n log n) e checar vizinhos,
-// mas Set e mais simples e mais rapido.
+// Alternative: we could sort O(n log n) and check neighbors,
+// but Set is simpler and faster.
 
-// MARK: - Complexidade
-// Tempo: O(n)
-// Espaco: O(n)
+// MARK: - Complexity
+// Time: O(n)
+// Space: O(n)
 
-// MARK: - Solucao
+// MARK: - Solution
 func containsDuplicate(_ nums: [Int]) -> Bool {
     var seen: Set<Int> = []
     for num in nums {
@@ -25,14 +25,14 @@ func containsDuplicate(_ nums: [Int]) -> Bool {
     return false
 }
 
-// Versao concisa (mas percorre todo o array mesmo se encontrar duplicado cedo)
+// Concise version (but traverses the entire array even if a duplicate is found early)
 func containsDuplicateOneLiner(_ nums: [Int]) -> Bool {
     Set(nums).count != nums.count
 }
 
-// MARK: - Testes
+// MARK: - Tests
 assert(containsDuplicate([1, 2, 3, 1]) == true)
 assert(containsDuplicate([1, 2, 3, 4]) == false)
 assert(containsDuplicate([1, 1, 1, 3, 3, 4, 3, 2, 4, 2]) == true)
 
-print("Contains Duplicate: todos os testes passaram!")
+print("Contains Duplicate: all tests passed!")

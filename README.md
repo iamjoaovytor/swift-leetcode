@@ -1,19 +1,19 @@
 # LeetCode Study Guide - Swift
 
-Guia de estudo para LeetCode usando Swift. Inclui implementacoes de estruturas de dados,
-explicacoes de padroes de resolucao e problemas classicos resolvidos.
+Study guide for LeetCode using Swift. Includes data structure implementations,
+pattern explanations, and classic solved problems.
 
-## Como Estudar
+## How to Study
 
-1. **Leia a estrutura de dados** em `DataStructures/` para entender a implementacao
-2. **Leia o padrao** em `Patterns/` para entender a tecnica de resolucao
-3. **Resolva o problema** antes de olhar a solucao em `Problems/`
-4. **Compare** sua solucao com a do guia e analise complexidade
+1. **Read the data structure** in `DataStructures/` to understand the implementation
+2. **Read the pattern** in `Patterns/` to understand the solving technique
+3. **Solve the problem** before looking at the solution in `Problems/`
+4. **Compare** your solution with the guide and analyze complexity
 
 ## Roadmap
 
-| Fase | Tema | Estrutura | Problemas | Status |
-|------|------|-----------|-----------|--------|
+| Phase | Topic | Data Structure | Problems | Status |
+|-------|-------|----------------|----------|--------|
 | 1 | Arrays & Hashing | `Array`, `Dictionary`, `Set` | Two Sum, Contains Duplicate, Group Anagrams, Top K Frequent | |
 | 2 | Two Pointers | `Array` | Valid Palindrome, Two Sum II, 3Sum, Container With Most Water | |
 | 3 | Sliding Window | `Array`, `Dictionary` | Best Time to Buy/Sell Stock, Longest Substring Without Repeating | |
@@ -27,43 +27,49 @@ explicacoes de padroes de resolucao e problemas classicos resolvidos.
 | 11 | Backtracking | -- | Subsets, Permutations, Combination Sum, N-Queens | |
 | 12 | Greedy | -- | Jump Game, Merge Intervals, Gas Station | |
 
-## Complexidade - Cheat Sheet
+## Complexity - Cheat Sheet
 
-| Notacao | Nome | Exemplo |
-|---------|------|---------|
-| O(1) | Constante | Acesso a array por indice |
-| O(log n) | Logaritmica | Binary search |
-| O(n) | Linear | Loop simples |
-| O(n log n) | Linearitmica | Sorting otimo (merge sort) |
-| O(n^2) | Quadratica | Loop duplo aninhado |
-| O(2^n) | Exponencial | Subsets, backtracking |
-| O(n!) | Fatorial | Permutacoes |
+| Notation | Name | Example |
+|----------|------|---------|
+| O(1) | Constant | Array access by index |
+| O(log n) | Logarithmic | Binary search |
+| O(n) | Linear | Simple loop |
+| O(n log n) | Linearithmic | Optimal sorting (merge sort) |
+| O(n^2) | Quadratic | Nested double loop |
+| O(2^n) | Exponential | Subsets, backtracking |
+| O(n!) | Factorial | Permutations |
 
-## Estrutura de Cada Problema
+## Problem Template
 
 ```swift
-// MARK: - Problema
+// MARK: - Problem
 // Link: https://leetcode.com/problems/...
-// Dificuldade: Easy/Medium/Hard
+// Difficulty: Easy/Medium/Hard
 
-// MARK: - Abordagem
-// Explicacao da estrategia em portugues
+// MARK: - Approach
+// Explanation of the strategy
 
-// MARK: - Complexidade
-// Tempo: O(...)
-// Espaco: O(...)
+// MARK: - Complexity
+// Time: O(...)
+// Space: O(...)
 
-// MARK: - Solucao
+// MARK: - Solution
 func solution(...) -> ... { }
 
-// MARK: - Testes
+// MARK: - Tests
 assert(solution(...) == expected)
 ```
 
-## Como Executar
+## How to Run
 
-Cada arquivo `.swift` pode ser executado diretamente:
+Each `.swift` file can be run directly:
 
 ```bash
 swift Problems/01-ArraysAndHashing/TwoSum.swift
+```
+
+## Run All Tests
+
+```bash
+./run_tests.sh
 ```

@@ -1,14 +1,14 @@
-// MARK: - Trie (Arvore de Prefixos)
-// Estrutura especializada para buscas por prefixo em strings.
-// Cada no representa um caractere, e caminhos da raiz ate um no marcado formam palavras.
+// MARK: - Trie (Prefix Tree)
+// A specialized structure for prefix-based string searches.
+// Each node represents a character, and paths from root to a marked node form words.
 //
-// Quando usar:
-// - Autocomplete / sugestoes de busca
+// When to use:
+// - Autocomplete / search suggestions
 // - Spell checker
-// - Busca por prefixo eficiente
-// - Problemas de word search no LeetCode
+// - Efficient prefix search
+// - Word search problems on LeetCode
 
-// MARK: - Implementacao
+// MARK: - Implementation
 
 class TrieNode {
     var children: [Character: TrieNode] = [:]
@@ -18,7 +18,7 @@ class TrieNode {
 struct Trie {
     private let root = TrieNode()
 
-    // Insere uma palavra - O(m) onde m = comprimento da palavra
+    // Insert a word - O(m) where m = word length
     func insert(_ word: String) {
         var current = root
         for char in word {
@@ -30,18 +30,18 @@ struct Trie {
         current.isEndOfWord = true
     }
 
-    // Busca uma palavra exata - O(m)
+    // Search for an exact word - O(m)
     func search(_ word: String) -> Bool {
         guard let node = findNode(word) else { return false }
         return node.isEndOfWord
     }
 
-    // Verifica se alguma palavra comeca com o prefixo - O(m)
+    // Check if any word starts with the prefix - O(m)
     func startsWith(_ prefix: String) -> Bool {
         findNode(prefix) != nil
     }
 
-    // Navega ate o no correspondente ao prefixo
+    // Navigate to the node corresponding to the prefix
     private func findNode(_ prefix: String) -> TrieNode? {
         var current = root
         for char in prefix {
@@ -52,15 +52,15 @@ struct Trie {
     }
 }
 
-// MARK: - Complexidade
-// | Operacao   | Tempo | Espaco |
-// |------------|-------|--------|
-// | insert     | O(m)  | O(m)   |
-// | search     | O(m)  | O(1)   |
-// | startsWith | O(m)  | O(1)   |
-// m = comprimento da string
+// MARK: - Complexity
+// | Operation  | Time | Space |
+// |------------|------|-------|
+// | insert     | O(m) | O(m)  |
+// | search     | O(m) | O(1)  |
+// | startsWith | O(m) | O(1)  |
+// m = string length
 
-// MARK: - Testes
+// MARK: - Tests
 let trie = Trie()
 trie.insert("apple")
 trie.insert("app")
@@ -68,9 +68,9 @@ trie.insert("banana")
 
 assert(trie.search("apple") == true)
 assert(trie.search("app") == true)
-assert(trie.search("ap") == false)      // "ap" nao foi inserido como palavra
-assert(trie.startsWith("ap") == true)    // mas existe como prefixo
+assert(trie.search("ap") == false)      // "ap" was not inserted as a word
+assert(trie.startsWith("ap") == true)    // but it exists as a prefix
 assert(trie.startsWith("ban") == true)
 assert(trie.startsWith("cat") == false)
 
-print("Trie: todos os testes passaram!")
+print("Trie: all tests passed!")

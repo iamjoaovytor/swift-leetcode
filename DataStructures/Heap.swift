@@ -1,17 +1,17 @@
 // MARK: - Heap (Min-Heap / Max-Heap)
-// Arvore binaria completa onde o pai e sempre menor (min) ou maior (max) que os filhos.
-// Implementada como array: para o indice i, filhos em 2i+1 e 2i+2, pai em (i-1)/2.
+// A complete binary tree where the parent is always smaller (min) or larger (max) than its children.
+// Implemented as an array: for index i, children at 2i+1 and 2i+2, parent at (i-1)/2.
 //
-// Quando usar:
-// - "K maiores/menores" elementos
-// - Mediana de um stream
-// - Merge de K listas ordenadas
-// - Dijkstra (caminho mais curto)
+// When to use:
+// - "K largest/smallest" elements
+// - Median of a stream
+// - Merge K sorted lists
+// - Dijkstra (shortest path)
 //
-// Swift nao tem Heap nativo (diferente de Python com heapq).
-// Voce precisa implementar ou usar a lib Collections da Apple.
+// Swift has no built-in Heap (unlike Python's heapq).
+// You need to implement one or use Apple's Collections library.
 
-// MARK: - Implementacao
+// MARK: - Implementation
 
 struct Heap<T: Comparable> {
     private var elements: [T] = []
@@ -22,22 +22,36 @@ struct Heap<T: Comparable> {
         self.comparator = comparator
     }
 
+    // Build a heap from an array - O(n)
+    // Uses Floyd's algorithm: sift down from the last parent to the root
+    init(from array: [T], comparator: @escaping (T, T) -> Bool) {
+        self.comparator = comparator
+        self.elements = array
+        if !elements.isEmpty {
+            for i in stride(from: (elements.count / 2) - 1, through: 0, by: -1) {
+                siftDown(from: i)
+            }
+        }
+    }
+
     static func minHeap() -> Heap<T> { Heap { $0 < $1 } }
     static func maxHeap() -> Heap<T> { Heap { $0 > $1 } }
+    static func minHeap(from array: [T]) -> Heap<T> { Heap(from: array) { $0 < $1 } }
+    static func maxHeap(from array: [T]) -> Heap<T> { Heap(from: array) { $0 > $1 } }
 
     var count: Int { elements.count }
     var isEmpty: Bool { elements.isEmpty }
     var peek: T? { elements.first }
 
-    // Insere um elemento - O(log n)
-    // Coloca no final e "sobe" (sift up) ate a posicao correta
+    // Insert an element - O(log n)
+    // Append to the end and sift up to the correct position
     mutating func insert(_ val: T) {
         elements.append(val)
         siftUp(from: elements.count - 1)
     }
 
-    // Remove o topo (min ou max) - O(log n)
-    // Troca o topo com o ultimo, remove, e "desce" (sift down) o novo topo
+    // Remove the top (min or max) - O(log n)
+    // Swap top with last, remove, and sift down the new top
     @discardableResult
     mutating func remove() -> T? {
         guard !elements.isEmpty else { return nil }
@@ -48,7 +62,7 @@ struct Heap<T: Comparable> {
         return top
     }
 
-    // Sobe o elemento ate a posicao correta
+    // Sift up the element to the correct position
     private mutating func siftUp(from index: Int) {
         var child = index
         var parent = (child - 1) / 2
@@ -59,7 +73,7 @@ struct Heap<T: Comparable> {
         }
     }
 
-    // Desce o elemento ate a posicao correta
+    // Sift down the element to the correct position
     private mutating func siftDown(from index: Int) {
         var parent = index
         while true {
@@ -80,15 +94,15 @@ struct Heap<T: Comparable> {
     }
 }
 
-// MARK: - Complexidade
-// | Operacao | Tempo    | Espaco |
-// |----------|----------|--------|
-// | insert   | O(log n) | O(1)   |
-// | remove   | O(log n) | O(1)   |
-// | peek     | O(1)     | O(1)   |
-// | build    | O(n)     | O(n)   |
+// MARK: - Complexity
+// | Operation | Time     | Space |
+// |-----------|----------|-------|
+// | insert    | O(log n) | O(1)  |
+// | remove    | O(log n) | O(1)  |
+// | peek      | O(1)     | O(1)  |
+// | build     | O(n)     | O(n)  |
 
-// MARK: - Testes
+// MARK: - Tests
 
 // Min-Heap
 var minHeap = Heap<Int>.minHeap()
@@ -109,4 +123,13 @@ assert(maxHeap.peek == 8)
 assert(maxHeap.remove() == 8)
 assert(maxHeap.remove() == 5)
 
-print("Heap: todos os testes passaram!")
+// Build heap from array - O(n) via Floyd's algorithm
+var builtHeap = Heap<Int>.minHeap(from: [5, 3, 8, 1, 4])
+assert(builtHeap.peek == 1)
+assert(builtHeap.remove() == 1)
+assert(builtHeap.remove() == 3)
+
+var builtMaxHeap = Heap<Int>.maxHeap(from: [5, 3, 8, 1, 4])
+assert(builtMaxHeap.peek == 8)
+
+print("Heap: all tests passed!")

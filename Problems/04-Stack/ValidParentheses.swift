@@ -1,41 +1,41 @@
 // MARK: - Valid Parentheses
 // Link: https://leetcode.com/problems/valid-parentheses/
-// Dificuldade: Easy
+// Difficulty: Easy
 //
-// Dada uma string contendo apenas '(', ')', '{', '}', '[' e ']',
-// determine se a string e valida. Cada abertura deve ter um fechamento correspondente.
+// Given a string containing only '(', ')', '{', '}', '[' and ']',
+// determine if the string is valid. Each opening must have a matching closing.
 
-// MARK: - Abordagem
-// Usa uma Stack. Para cada caractere:
-// - Se e abertura: empilha
-// - Se e fechamento: desempilha e verifica se corresponde
-// No final, a pilha deve estar vazia.
+// MARK: - Approach
+// Use a Stack. For each character:
+// - If it's an opening: push
+// - If it's a closing: pop and verify it matches
+// At the end, the stack must be empty.
 //
-// Exemplo: "({[]})"
+// Example: "({[]})"
 // - '(' -> push -> stack: ['(']
 // - '{' -> push -> stack: ['(', '{']
 // - '[' -> push -> stack: ['(', '{', '[']
 // - ']' -> pop '[', match! -> stack: ['(', '{']
 // - '}' -> pop '{', match! -> stack: ['(']
 // - ')' -> pop '(', match! -> stack: []
-// Stack vazia -> valido!
+// Stack empty -> valid!
 
-// MARK: - Complexidade
-// Tempo: O(n)
-// Espaco: O(n)
+// MARK: - Complexity
+// Time: O(n)
+// Space: O(n)
 
-// MARK: - Solucao
+// MARK: - Solution
 func isValid(_ s: String) -> Bool {
     var stack: [Character] = []
     let matching: [Character: Character] = [")": "(", "]": "[", "}": "{"]
 
     for char in s {
         if let expected = matching[char] {
-            // E um fechamento: verifica se o topo da pilha e a abertura correspondente
+            // It's a closing: check if the top of the stack is the matching opening
             guard stack.last == expected else { return false }
             stack.removeLast()
         } else {
-            // E uma abertura: empilha
+            // It's an opening: push
             stack.append(char)
         }
     }
@@ -43,7 +43,7 @@ func isValid(_ s: String) -> Bool {
     return stack.isEmpty
 }
 
-// MARK: - Testes
+// MARK: - Tests
 assert(isValid("()") == true)
 assert(isValid("()[]{}") == true)
 assert(isValid("(]") == false)
@@ -51,4 +51,4 @@ assert(isValid("([)]") == false)
 assert(isValid("{[]}") == true)
 assert(isValid("]") == false)
 
-print("Valid Parentheses: todos os testes passaram!")
+print("Valid Parentheses: all tests passed!")

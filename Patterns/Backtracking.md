@@ -1,43 +1,43 @@
 # Backtracking
 
-## Ideia
-Construir solucoes incrementalmente, abandonando ("backtracking") caminhos que nao
-levam a uma solucao valida. E basicamente DFS com "desfazer" a cada passo.
+## Concept
+Build solutions incrementally, abandoning ("backtracking") paths that don't lead
+to a valid solution. It's basically DFS with "undo" at each step.
 
-## Template classico
+## Classic template
 
 ```swift
 func backtrack(_ candidates: [Int], _ current: inout [Int], _ result: inout [[Int]], _ start: Int) {
-    // Caso base: condicao de parada
-    if /* condicao satisfeita */ {
+    // Base case: stopping condition
+    if /* condition met */ {
         result.append(current)
         return
     }
 
     for i in start..<candidates.count {
-        // Escolha
+        // Choose
         current.append(candidates[i])
 
-        // Explora
+        // Explore
         backtrack(candidates, &current, &result, i + 1)
 
-        // Desfaz (backtrack)
+        // Undo (backtrack)
         current.removeLast()
     }
 }
 ```
 
-## Padroes comuns
+## Common patterns
 
-### Subsets (todos os subconjuntos)
+### Subsets (all subsets)
 ```swift
-// Para [1,2,3] gera: [], [1], [1,2], [1,2,3], [1,3], [2], [2,3], [3]
+// For [1,2,3] generates: [], [1], [1,2], [1,2,3], [1,3], [2], [2,3], [3]
 func subsets(_ nums: [Int]) -> [[Int]] {
     var result: [[Int]] = []
     var current: [Int] = []
 
     func backtrack(_ start: Int) {
-        result.append(current)  // toda combinacao e valida
+        result.append(current)  // every combination is valid
         for i in start..<nums.count {
             current.append(nums[i])
             backtrack(i + 1)
@@ -50,9 +50,9 @@ func subsets(_ nums: [Int]) -> [[Int]] {
 }
 ```
 
-### Permutations (todas as ordens)
+### Permutations (all orderings)
 ```swift
-// Para [1,2,3] gera: [1,2,3], [1,3,2], [2,1,3], [2,3,1], [3,1,2], [3,2,1]
+// For [1,2,3] generates: [1,2,3], [1,3,2], [2,1,3], [2,3,1], [3,1,2], [3,2,1]
 func permutations(_ nums: [Int]) -> [[Int]] {
     var result: [[Int]] = []
     var current: [Int] = []
@@ -78,27 +78,27 @@ func permutations(_ nums: [Int]) -> [[Int]] {
 }
 ```
 
-## Diferenca: Subsets vs Permutations vs Combinations
-- **Subsets**: ordem nao importa, use `start` para evitar duplicados
-- **Permutations**: ordem importa, use `used[]` para marcar usados
-- **Combinations**: como subsets, mas com tamanho fixo k
+## Difference: Subsets vs Permutations vs Combinations
+- **Subsets**: order doesn't matter, use `start` to avoid duplicates
+- **Permutations**: order matters, use `used[]` to track used elements
+- **Combinations**: like subsets, but with fixed size k
 
-## Dica de poda (pruning)
-Adicionar condicoes antes do loop para cortar ramos inuteis:
+## Pruning tips
+Add conditions before the loop to cut useless branches:
 
 ```swift
-// Se a soma ja passou do target, nao precisa continuar
+// If the sum already exceeds the target, no need to continue
 if currentSum > target { return }
 
-// Se tem duplicados, pula para evitar resultados repetidos
+// If there are duplicates, skip to avoid repeated results
 if i > start && candidates[i] == candidates[i - 1] { continue }
 ```
 
-## Complexidade tipica
-- Tempo: O(2^n) para subsets, O(n!) para permutations
-- Espaco: O(n) para a pilha de recursao
+## Typical complexity
+- Time: O(2^n) for subsets, O(n!) for permutations
+- Space: O(n) for the recursion stack
 
-## Problemas classicos
+## Classic problems
 - Subsets (Medium)
 - Permutations (Medium)
 - Combination Sum (Medium)

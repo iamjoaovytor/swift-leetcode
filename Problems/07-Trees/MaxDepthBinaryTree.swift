@@ -1,19 +1,19 @@
 // MARK: - Maximum Depth of Binary Tree
 // Link: https://leetcode.com/problems/maximum-depth-of-binary-tree/
-// Dificuldade: Easy
+// Difficulty: Easy
 //
-// Dada a root de uma arvore binaria, retorne sua profundidade maxima.
-// Profundidade = numero de nos no caminho mais longo da raiz ate uma folha.
+// Given the root of a binary tree, return its maximum depth.
+// Depth = number of nodes on the longest path from root to a leaf.
 
-// MARK: - Abordagem
-// Recursao: a profundidade de um no e 1 + max(profundidade esquerda, profundidade direita).
-// Caso base: no nil tem profundidade 0.
+// MARK: - Approach
+// Recursion: the depth of a node is 1 + max(left depth, right depth).
+// Base case: nil node has depth 0.
 //
-//     3         profundidade = 3
+//     3         depth = 3
 //    / \
-//   9  20       profundidade esq = 1, dir = 2
+//   9  20       left depth = 1, right depth = 2
 //     /  \
-//    15   7     profundidade = 1
+//    15   7     depth = 1
 
 // MARK: - Node
 class TreeNode {
@@ -27,18 +27,18 @@ class TreeNode {
     }
 }
 
-// MARK: - Complexidade
-// Tempo: O(n) - visita cada no uma vez
-// Espaco: O(h) - h = altura da arvore (caso balanceado: log n, pior caso: n)
+// MARK: - Complexity
+// Time: O(n) - visits each node once
+// Space: O(h) - h = tree height (balanced: log n, worst case: n)
 
-// MARK: - Solucao DFS recursiva
+// MARK: - DFS recursive solution
 func maxDepth(_ root: TreeNode?) -> Int {
     guard let root = root else { return 0 }
     return 1 + max(maxDepth(root.left), maxDepth(root.right))
 }
 
-// MARK: - Solucao BFS (iterativa)
-// Conta quantos niveis a arvore tem
+// MARK: - BFS iterative solution
+// Counts how many levels the tree has
 func maxDepthBFS(_ root: TreeNode?) -> Int {
     guard let root = root else { return 0 }
     var queue: [TreeNode] = [root]
@@ -55,7 +55,7 @@ func maxDepthBFS(_ root: TreeNode?) -> Int {
     return depth
 }
 
-// MARK: - Testes
+// MARK: - Tests
 let root = TreeNode(3,
     TreeNode(9),
     TreeNode(20, TreeNode(15), TreeNode(7))
@@ -66,4 +66,4 @@ assert(maxDepthBFS(root) == 3)
 assert(maxDepth(nil) == 0)
 assert(maxDepth(TreeNode(1)) == 1)
 
-print("Max Depth Binary Tree: todos os testes passaram!")
+print("Max Depth Binary Tree: all tests passed!")

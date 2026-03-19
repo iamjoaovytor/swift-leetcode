@@ -1,13 +1,13 @@
-# Dynamic Programming (Programacao Dinamica)
+# Dynamic Programming
 
-## Ideia
-Resolver problemas quebrando em subproblemas menores e armazenando resultados
-para evitar recalculos. Se voce vê subproblemas repetidos, pense em DP.
+## Concept
+Solve problems by breaking them into smaller subproblems and storing results
+to avoid recomputation. If you see overlapping subproblems, think DP.
 
-## Duas abordagens
+## Two approaches
 
 ### 1. Top-Down (Memoization)
-Comeca do problema grande, resolve recursivamente e cacheia resultados.
+Start from the big problem, solve recursively and cache results.
 
 ```swift
 var memo: [Int: Int] = [:]
@@ -21,7 +21,7 @@ func fib(_ n: Int) -> Int {
 ```
 
 ### 2. Bottom-Up (Tabulation)
-Comeca dos casos base e constroi ate o resultado final. Geralmente mais eficiente.
+Start from base cases and build up to the final result. Usually more efficient.
 
 ```swift
 func fib(_ n: Int) -> Int {
@@ -35,8 +35,8 @@ func fib(_ n: Int) -> Int {
 }
 ```
 
-### 3. Bottom-Up otimizado (espaco O(1))
-Quando so precisa dos ultimos K estados:
+### 3. Optimized Bottom-Up (O(1) space)
+When you only need the last K states:
 
 ```swift
 func fib(_ n: Int) -> Int {
@@ -51,40 +51,40 @@ func fib(_ n: Int) -> Int {
 }
 ```
 
-## Como identificar problemas de DP
+## How to identify DP problems
 
-1. **Pergunta "quantos caminhos/formas?"** -> provavelmente DP
-2. **Pergunta "maximo/minimo de..."** -> provavelmente DP
-3. **Escolhas em cada passo** (pegar ou nao pegar) -> DP
-4. **Subproblemas se repetem** -> DP (vs Greedy onde nao repetem)
+1. **Asks "how many ways/paths?"** -> probably DP
+2. **Asks "maximum/minimum of..."** -> probably DP
+3. **Choices at each step** (take or skip) -> DP
+4. **Overlapping subproblems** -> DP (vs Greedy where they don't overlap)
 
-## Categorias comuns
+## Common categories
 
-| Categoria | Exemplo | Recorrencia tipica |
-|-----------|---------|-------------------|
+| Category | Example | Typical recurrence |
+|----------|---------|-------------------|
 | 1D Linear | Climbing Stairs | dp[i] = dp[i-1] + dp[i-2] |
 | Knapsack | Coin Change | dp[i] = min(dp[i], dp[i-coin] + 1) |
 | Grid | Unique Paths | dp[i][j] = dp[i-1][j] + dp[i][j-1] |
-| String | LCS | dp[i][j] baseado em dp[i-1][j-1], dp[i-1][j], dp[i][j-1] |
-| Interval | Burst Balloons | dp[i][j] = max sobre k entre i e j |
+| String | LCS | dp[i][j] based on dp[i-1][j-1], dp[i-1][j], dp[i][j-1] |
+| Interval | Burst Balloons | dp[i][j] = max over k between i and j |
 
-## Framework para resolver
+## Framework for solving
 
-1. **Defina o estado**: o que dp[i] (ou dp[i][j]) representa?
-2. **Escreva a recorrencia**: como dp[i] depende de estados anteriores?
-3. **Identifique casos base**: dp[0] = ?, dp[1] = ?
-4. **Determine a ordem de preenchimento**: da esquerda pra direita? diagonal?
-5. **Otimize espaco** se possivel
+1. **Define the state**: what does dp[i] (or dp[i][j]) represent?
+2. **Write the recurrence**: how does dp[i] depend on previous states?
+3. **Identify base cases**: dp[0] = ?, dp[1] = ?
+4. **Determine fill order**: left to right? diagonal?
+5. **Optimize space** if possible
 
-## Complexidade tipica
-- Tempo: O(n) a O(n^2) dependendo do problema
-- Espaco: O(n) ou O(1) com otimizacao
+## Typical complexity
+- Time: O(n) to O(n^2) depending on the problem
+- Space: O(n) or O(1) with optimization
 
-## Problemas classicos (ordem de estudo)
-1. Climbing Stairs (Easy) - DP mais simples, igual Fibonacci
-2. House Robber (Medium) - decisao pegar/nao pegar
-3. Coin Change (Medium) - Knapsack classico
-4. Longest Increasing Subsequence (Medium) - subsequencia
-5. Longest Common Subsequence (Medium) - 2D DP com strings
+## Classic problems (study order)
+1. Climbing Stairs (Easy) - simplest DP, same as Fibonacci
+2. House Robber (Medium) - take/skip decision
+3. Coin Change (Medium) - classic Knapsack
+4. Longest Increasing Subsequence (Medium) - subsequence
+5. Longest Common Subsequence (Medium) - 2D DP with strings
 6. Unique Paths (Medium) - grid DP
-7. Edit Distance (Medium) - 2D DP classico
+7. Edit Distance (Medium) - classic 2D DP

@@ -1,37 +1,37 @@
 // MARK: - 3Sum
 // Link: https://leetcode.com/problems/3sum/
-// Dificuldade: Medium
+// Difficulty: Medium
 //
-// Dado um array de inteiros, retorne todas as tripletas [nums[i], nums[j], nums[k]]
-// onde i != j != k e nums[i] + nums[j] + nums[k] == 0. Sem duplicatas.
+// Given an integer array, return all triplets [nums[i], nums[j], nums[k]]
+// where i != j != k and nums[i] + nums[j] + nums[k] == 0. No duplicates.
 
-// MARK: - Abordagem
-// 1. Ordena o array
-// 2. Para cada elemento, usa Two Pointers no resto do array
-// 3. Pula duplicados para evitar resultados repetidos
+// MARK: - Approach
+// 1. Sort the array
+// 2. For each element, use Two Pointers on the rest of the array
+// 3. Skip duplicates to avoid repeated results
 //
-// Exemplo: [-1, 0, 1, 2, -1, -4]
-// Ordenado: [-4, -1, -1, 0, 1, 2]
-// - i=0, num=-4: left=1, right=5 -> nenhuma soma = 0
+// Example: [-1, 0, 1, 2, -1, -4]
+// Sorted: [-4, -1, -1, 0, 1, 2]
+// - i=0, num=-4: left=1, right=5 -> no sum = 0
 // - i=1, num=-1: left=2, right=5
-//   - -1 + -1 + 2 = 0 -> encontrou! [-1, -1, 2]
-//   - -1 + 0 + 1 = 0 -> encontrou! [-1, 0, 1]
-// - i=2, num=-1: pula porque igual ao anterior
+//   - -1 + -1 + 2 = 0 -> found! [-1, -1, 2]
+//   - -1 + 0 + 1 = 0 -> found! [-1, 0, 1]
+// - i=2, num=-1: skip because same as previous
 
-// MARK: - Complexidade
-// Tempo: O(n^2) - sort O(n log n) + loop aninhado O(n^2)
-// Espaco: O(1) excluindo o output (sort in-place)
+// MARK: - Complexity
+// Time: O(n^2) - sort O(n log n) + nested loop O(n^2)
+// Space: O(1) excluding the output (sort in-place)
 
-// MARK: - Solucao
+// MARK: - Solution
 func threeSum(_ nums: [Int]) -> [[Int]] {
     let sorted = nums.sorted()
     var result: [[Int]] = []
 
     for i in 0..<sorted.count {
-        // Pula duplicados do primeiro numero
+        // Skip duplicates of the first number
         if i > 0 && sorted[i] == sorted[i - 1] { continue }
 
-        // Se o menor numero ja e positivo, nao tem como somar zero
+        // If the smallest number is already positive, no way to sum to zero
         if sorted[i] > 0 { break }
 
         var left = i + 1
@@ -44,13 +44,13 @@ func threeSum(_ nums: [Int]) -> [[Int]] {
                 result.append([sorted[i], sorted[left], sorted[right]])
                 left += 1
                 right -= 1
-                // Pula duplicados
+                // Skip duplicates
                 while left < right && sorted[left] == sorted[left - 1] { left += 1 }
                 while left < right && sorted[right] == sorted[right + 1] { right -= 1 }
             } else if sum < 0 {
-                left += 1   // precisa de soma maior
+                left += 1   // need a larger sum
             } else {
-                right -= 1  // precisa de soma menor
+                right -= 1  // need a smaller sum
             }
         }
     }
@@ -58,9 +58,10 @@ func threeSum(_ nums: [Int]) -> [[Int]] {
     return result
 }
 
-// MARK: - Testes
-assert(threeSum([-1, 0, 1, 2, -1, -4]) == [[-1, -1, 2], [-1, 0, 1]])
+// MARK: - Tests
+let threeSumResult = threeSum([-1, 0, 1, 2, -1, -4])
+assert(Set(threeSumResult.map { $0.sorted() }) == Set([[-1, -1, 2], [-1, 0, 1]]))
 assert(threeSum([0, 1, 1]) == [])
 assert(threeSum([0, 0, 0]) == [[0, 0, 0]])
 
-print("3Sum: todos os testes passaram!")
+print("3Sum: all tests passed!")

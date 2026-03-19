@@ -1,12 +1,12 @@
 // MARK: - Invert Binary Tree
 // Link: https://leetcode.com/problems/invert-binary-tree/
-// Dificuldade: Easy
+// Difficulty: Easy
 //
-// Dada a root de uma arvore binaria, inverta-a (espelha esquerda <-> direita).
+// Given the root of a binary tree, invert it (mirror left <-> right).
 
-// MARK: - Abordagem
-// Recursao simples: para cada no, troca os filhos esquerdo e direito,
-// depois inverte recursivamente cada subarvore.
+// MARK: - Approach
+// Simple recursion: for each node, swap the left and right children,
+// then recursively invert each subtree.
 //
 //     4                4
 //    / \     ->       / \
@@ -26,34 +26,35 @@ class TreeNode {
     }
 }
 
-// MARK: - Complexidade
-// Tempo: O(n) - visita cada no uma vez
-// Espaco: O(h) - altura da arvore (pilha de recursao)
+// MARK: - Complexity
+// Time: O(n) - visits each node once
+// Space: O(h) - tree height (recursion stack)
 
-// MARK: - Solucao
+// MARK: - Solution
+@discardableResult
 func invertTree(_ root: TreeNode?) -> TreeNode? {
     guard let root = root else { return nil }
 
-    // Troca esquerda e direita
+    // Swap left and right
     let temp = root.left
     root.left = root.right
     root.right = temp
 
-    // Inverte recursivamente
+    // Recursively invert
     invertTree(root.left)
     invertTree(root.right)
 
     return root
 }
 
-// Versao mais concisa com swap
+// Concise version with swap
 func invertTreeSwap(_ root: TreeNode?) -> TreeNode? {
     guard let root = root else { return nil }
     (root.left, root.right) = (invertTree(root.right), invertTree(root.left))
     return root
 }
 
-// MARK: - Helper: converte arvore em array (level order) para testar
+// MARK: - Helper: convert tree to array (level order) for testing
 func treeToArray(_ root: TreeNode?) -> [Int] {
     guard let root = root else { return [] }
     var result: [Int] = []
@@ -67,7 +68,7 @@ func treeToArray(_ root: TreeNode?) -> [Int] {
     return result
 }
 
-// MARK: - Testes
+// MARK: - Tests
 //     4
 //    / \
 //   2   7
@@ -79,9 +80,9 @@ let root = TreeNode(4,
 )
 
 let inverted = invertTree(root)
-// Level order da arvore invertida: 4, 7, 2, 9, 6, 3, 1
+// Level order of inverted tree: 4, 7, 2, 9, 6, 3, 1
 assert(treeToArray(inverted) == [4, 7, 2, 9, 6, 3, 1])
 
 assert(invertTree(nil) == nil)
 
-print("Invert Binary Tree: todos os testes passaram!")
+print("Invert Binary Tree: all tests passed!")

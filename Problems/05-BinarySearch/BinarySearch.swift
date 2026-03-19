@@ -1,25 +1,25 @@
 // MARK: - Binary Search
 // Link: https://leetcode.com/problems/binary-search/
-// Dificuldade: Easy
+// Difficulty: Easy
 //
-// Dado um array ordenado de inteiros e um target, retorne o indice do target.
-// Se nao existir, retorne -1. Deve ser O(log n).
+// Given a sorted integer array and a target, return the index of the target.
+// If it doesn't exist, return -1. Must be O(log n).
 
-// MARK: - Abordagem
-// Classica busca binaria: compara com o meio, descarta metade a cada passo.
+// MARK: - Approach
+// Classic binary search: compare with the middle, discard half at each step.
 //
-// Exemplo: nums = [-1, 0, 3, 5, 9, 12], target = 9
+// Example: nums = [-1, 0, 3, 5, 9, 12], target = 9
 // - left=0, right=5, mid=2 -> nums[2]=3 < 9 -> left=3
-// - left=3, right=5, mid=4 -> nums[4]=9 == 9 -> retorna 4!
+// - left=3, right=5, mid=4 -> nums[4]=9 == 9 -> return 4!
 //
-// Cuidado: usar left + (right - left) / 2 em vez de (left + right) / 2
-// para evitar overflow em linguagens com inteiros limitados.
+// Note: use left + (right - left) / 2 instead of (left + right) / 2
+// to avoid overflow in languages with bounded integers.
 
-// MARK: - Complexidade
-// Tempo: O(log n) - divide o espaco pela metade a cada passo
-// Espaco: O(1)
+// MARK: - Complexity
+// Time: O(log n) - halves the search space at each step
+// Space: O(1)
 
-// MARK: - Solucao
+// MARK: - Solution
 func search(_ nums: [Int], _ target: Int) -> Int {
     var left = 0
     var right = nums.count - 1
@@ -39,10 +39,10 @@ func search(_ nums: [Int], _ target: Int) -> Int {
     return -1
 }
 
-// MARK: - Testes
+// MARK: - Tests
 assert(search([-1, 0, 3, 5, 9, 12], 9) == 4)
 assert(search([-1, 0, 3, 5, 9, 12], 2) == -1)
 assert(search([5], 5) == 0)
 assert(search([5], -5) == -1)
 
-print("Binary Search: todos os testes passaram!")
+print("Binary Search: all tests passed!")

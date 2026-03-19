@@ -1,24 +1,24 @@
 // MARK: - Kth Largest Element in an Array
 // Link: https://leetcode.com/problems/kth-largest-element-in-an-array/
-// Dificuldade: Medium
+// Difficulty: Medium
 //
-// Dado um array de inteiros e um inteiro k, retorne o k-esimo maior elemento.
-// Nota: e o k-esimo na ordem ordenada, nao o k-esimo distinto.
+// Given an integer array and an integer k, return the kth largest element.
+// Note: it's the kth in sorted order, not the kth distinct.
 
-// MARK: - Abordagem 1: Min-Heap de tamanho K
-// Mantem um min-heap com no maximo k elementos. O topo sempre sera
-// o k-esimo maior. Quando o heap tem mais de k elementos, remove o menor.
+// MARK: - Approach 1: Min-Heap of size K
+// Maintain a min-heap with at most k elements. The top is always
+// the kth largest. When the heap has more than k elements, remove the smallest.
 //
-// Exemplo: nums = [3,2,1,5,6,4], k = 2
-// - Insere 3: heap = [3]
-// - Insere 2: heap = [2, 3]
-// - Insere 1: heap tem 3 > k=2, remove min(1): heap = [2, 3]
-// - Insere 5: heap tem 3 > k=2, remove min(2): heap = [3, 5]
-// - Insere 6: remove min(3): heap = [5, 6]
-// - Insere 4: remove min(4): heap = [5, 6]
-// Topo = 5 -> resposta!
+// Example: nums = [3,2,1,5,6,4], k = 2
+// - Insert 3: heap = [3]
+// - Insert 2: heap = [2, 3]
+// - Insert 1: heap has 3 > k=2, remove min(1): heap = [2, 3]
+// - Insert 5: heap has 3 > k=2, remove min(2): heap = [3, 5]
+// - Insert 6: remove min(3): heap = [5, 6]
+// - Insert 4: remove min(4): heap = [5, 6]
+// Top = 5 -> answer!
 
-// MARK: - Mini Heap para este problema
+// MARK: - Min Heap for this problem
 struct MinHeap {
     private var elements: [Int] = []
 
@@ -64,11 +64,11 @@ struct MinHeap {
     }
 }
 
-// MARK: - Complexidade
-// Heap: Tempo O(n log k), Espaco O(k)
-// Sort: Tempo O(n log n), Espaco O(n)
+// MARK: - Complexity
+// Heap: Time O(n log k), Space O(k)
+// Sort: Time O(n log n), Space O(n)
 
-// MARK: - Solucao com Heap
+// MARK: - Solution with Heap
 func findKthLargest(_ nums: [Int], _ k: Int) -> Int {
     var heap = MinHeap()
     for num in nums {
@@ -80,14 +80,14 @@ func findKthLargest(_ nums: [Int], _ k: Int) -> Int {
     return heap.peek!
 }
 
-// MARK: - Solucao simples com Sort (para comparacao)
+// MARK: - Simple solution with Sort (for comparison)
 func findKthLargestSort(_ nums: [Int], _ k: Int) -> Int {
     nums.sorted(by: >)[k - 1]
 }
 
-// MARK: - Testes
+// MARK: - Tests
 assert(findKthLargest([3, 2, 1, 5, 6, 4], 2) == 5)
 assert(findKthLargest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4) == 4)
 assert(findKthLargest([1], 1) == 1)
 
-print("Kth Largest Element: todos os testes passaram!")
+print("Kth Largest Element: all tests passed!")

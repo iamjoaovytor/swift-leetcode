@@ -1,30 +1,30 @@
-// MARK: - Stack (Pilha)
-// Estrutura LIFO (Last In, First Out) - o ultimo a entrar e o primeiro a sair.
-// Pense numa pilha de pratos: voce coloca e tira do topo.
+// MARK: - Stack
+// LIFO (Last In, First Out) structure - the last to enter is the first to leave.
+// Think of a stack of plates: you place and remove from the top.
 //
-// Quando usar:
-// - Parenteses balanceados, expressoes matematicas
-// - DFS (busca em profundidade)
+// When to use:
+// - Balanced parentheses, math expressions
+// - DFS (depth-first search)
 // - Undo/Redo
-// - Monotonic stack para "proximo maior/menor elemento"
+// - Monotonic stack for "next greater/smaller element"
 
-// MARK: - Implementacao
+// MARK: - Implementation
 
 struct Stack<T> {
     private var elements: [T] = []
 
-    // Coloca no topo - O(1) amortizado
+    // Push to the top - O(1) amortized
     mutating func push(_ val: T) {
         elements.append(val)
     }
 
-    // Remove do topo - O(1)
+    // Pop from the top - O(1)
     @discardableResult
     mutating func pop() -> T? {
         elements.popLast()
     }
 
-    // Olha o topo sem remover - O(1)
+    // Peek at the top without removing - O(1)
     var peek: T? {
         elements.last
     }
@@ -38,14 +38,14 @@ struct Stack<T> {
     }
 }
 
-// MARK: - Complexidade
-// | Operacao | Tempo      | Espaco |
-// |----------|------------|--------|
-// | push     | O(1) amort | O(1)   |
-// | pop      | O(1)       | O(1)   |
-// | peek     | O(1)       | O(1)   |
+// MARK: - Complexity
+// | Operation | Time       | Space |
+// |-----------|------------|-------|
+// | push      | O(1) amort | O(1)  |
+// | pop       | O(1)       | O(1)  |
+// | peek      | O(1)       | O(1)  |
 
-// MARK: - Testes
+// MARK: - Tests
 var stack = Stack<Int>()
 stack.push(1)
 stack.push(2)
@@ -59,4 +59,4 @@ assert(stack.isEmpty == false)
 assert(stack.pop() == 1)
 assert(stack.isEmpty == true)
 
-print("Stack: todos os testes passaram!")
+print("Stack: all tests passed!")
